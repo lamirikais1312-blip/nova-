@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Elegance — Tailored for Every Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F8F4EC;
+    --ivory-deep:#EFE9DC;
+    --ink:#221F1B;
+    --ink-soft:#524B43;
+    --emerald:#2E4034;
+    --emerald-deep:#1B2A21;
+    --brass:#AD8A52;
+    --brass-light:#D8BE8D;
+    --rose:#C4816B;
+    --line: rgba(34,31,27,0.16);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{color:inherit;}
+  img,svg{display:block;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(248,244,236,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:1240px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-size:22px; letter-spacing:0.04em; text-transform:uppercase;
+    font-weight:500;
+  }
+  .logo span{ color:var(--brass); font-style:italic; }
+  nav.main-nav{ display:flex; gap:34px; }
+  nav.main-nav a{
+    text-decoration:none; font-size:13px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--ink-soft);
+    position:relative; padding-bottom:4px;
+    transition:color .2s;
+  }
+  nav.main-nav a:hover{ color:var(--ink); }
+  nav.main-nav a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--brass); transition:width .25s;
+  }
+  nav.main-nav a:hover::after{ width:100%; }
+  .header-actions{ display:flex; align-items:center; gap:18px; }
+  #cart-btn{
+    background:none; border:1px solid var(--ink); border-radius:999px;
+    padding:8px 16px 8px 14px; display:flex; align-items:center; gap:8px;
+    font-size:13px; letter-spacing:0.03em;
+  }
+  #cart-count{
+    background:var(--emerald); color:var(--ivory); border-radius:999px;
+    min-width:19px; height:19px; display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-family:'IBM Plex Mono',monospace; padding:0 2px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:96px 32px 70px;
+    background:
+      radial-gradient(ellipse at 78% 15%, rgba(196,129,107,0.16), transparent 55%),
+      radial-gradient(ellipse at 8% 85%, rgba(46,64,52,0.14), transparent 55%);
+  }
+  .hero-inner{ max-width:1240px; margin:0 auto; position:relative; z-index:2; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--emerald); display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:28px; height:1px; background:var(--brass); display:block;}
+  .hero h1{
+    font-size:clamp(42px,7vw,86px); line-height:0.98; margin:0 0 26px; max-width:900px;
+  }
+  .hero h1 em{ color:var(--rose); font-style:italic; }
+  .hero p.lede{
+    font-size:18px; color:var(--ink-soft); max-width:480px; line-height:1.6; margin:0 0 34px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px; border-radius:999px; font-size:13px;
+    letter-spacing:0.05em; text-transform:uppercase; text-decoration:none;
+    border:1px solid var(--ink); transition:all .2s;
+  }
+  .btn-primary{ background:var(--ink); color:var(--ivory); }
+  .btn-primary:hover{ background:var(--emerald); border-color:var(--emerald); }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--ivory); }
+
+  .hero-garments{
+    position:absolute; right:-40px; top:40px; width:46%; height:100%;
+    display:flex; gap:18px; opacity:0.9; pointer-events:none;
+  }
+  .hero-garments svg{ height:100%; width:auto; }
+
+  /* ---------- CATEGORY STRIP ---------- */
+  .cat-strip{
+    max-width:1240px; margin:0 auto; padding:0 32px 60px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  .cat-card{
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 22px; text-decoration:none; color:var(--ink);
+    background:var(--ivory-deep);
+    transition:transform .2s, box-shadow .2s;
+    display:flex; flex-direction:column; gap:14px; min-height:150px;
+  }
+  .cat-card:hover{ transform:translateY(-4px); box-shadow:0 14px 30px -18px rgba(27,42,33,0.4); }
+  .cat-card svg{ height:38px; width:auto; }
+  .cat-card .cat-name{ font-family:'Fraunces',serif; font-size:20px; }
+  .cat-card .cat-count{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); }
+
+  /* ---------- SECTIONS ---------- */
+  section.shop-section{ max-width:1240px; margin:0 auto; padding:50px 32px 20px; }
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:34px;
+  }
+  .section-head h2{ font-size:32px; margin:0; }
+  .section-head .section-index{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--brass); }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:30px 24px;
+  }
+
+  /* ----- PRODUCT CARD (signature: swing hangtag) ----- */
+  .product-card{ position:relative; }
+  .plate{
+    position:relative;
+    background:var(--ivory-deep);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    aspect-ratio:3/4;
+    display:flex; align-items:center; justify-content:center;
+    overflow:visible;
+  }
+  .plate svg{ width:52%; height:52%; }
+  .hangtag{
+    position:absolute; top:-14px; left:14px;
+    transform:rotate(-9deg);
+    background:var(--ivory);
+    border:1px solid var(--ink);
+    border-radius:2px;
+    padding:5px 9px 6px 16px;
+    z-index:3;
+    box-shadow:2px 3px 0 rgba(34,31,27,0.08);
+  }
+  .hangtag::before{
+    content:''; position:absolute; left:5px; top:50%; transform:translateY(-50%);
+    width:5px; height:5px; border-radius:50%; border:1px solid var(--ink); background:var(--ivory);
+  }
+  .hangtag .code{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-soft); display:block; }
+  .hangtag .price{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--emerald); font-weight:500; }
+
+  .product-info{ padding:16px 2px 0; }
+  .product-info h3{ font-size:17px; margin:0 0 4px; font-weight:500; }
+  .product-info .sub{ font-size:12.5px; color:var(--ink-soft); margin:0 0 12px; }
+  .product-controls{ display:flex; gap:8px; }
+  select.size-select{
+    flex:1; border:1px solid var(--line); background:transparent; border-radius:var(--radius);
+    padding:9px 8px; font-size:12.5px; font-family:'IBM Plex Mono',monospace; color:var(--ink);
+  }
+  .add-btn{
+    flex:1.3; border:1px solid var(--ink); background:var(--ink); color:var(--ivory);
+    border-radius:var(--radius); font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:9px 10px; transition:background .2s;
+  }
+  .add-btn:hover{ background:var(--emerald); border-color:var(--emerald); }
+  .add-btn.added{ background:var(--brass); border-color:var(--brass); }
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(27,26,23,0.4); z-index:60;
+    opacity:0; pointer-events:none; transition:opacity .25s;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw;
+    background:var(--ivory); z-index:70; box-shadow:-20px 0 50px -20px rgba(0,0,0,0.3);
+    transform:translateX(100%); transition:transform .3s ease; display:flex; flex-direction:column;
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    padding:22px 26px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .drawer-head h3{ margin:0; font-size:22px; }
+  .close-btn{ background:none; border:none; font-size:22px; line-height:1; color:var(--ink-soft); }
+  .drawer-body{ flex:1; overflow-y:auto; padding:10px 26px; }
+  .cart-line{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .cart-line .plate-mini{
+    width:62px; height:78px; background:var(--ivory-deep); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; border-radius:2px;
+  }
+  .cart-line .plate-mini svg{ width:55%; height:55%; }
+  .cart-line-info{ flex:1; }
+  .cart-line-info .name{ font-size:14.5px; margin-bottom:2px; }
+  .cart-line-info .meta{ font-size:11.5px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; margin-bottom:8px;}
+  .qty-row{ display:flex; align-items:center; gap:10px; }
+  .qty-btn{
+    width:22px; height:22px; border:1px solid var(--line); background:none; border-radius:50%;
+    font-size:13px; display:flex; align-items:center; justify-content:center;
+  }
+  .qty-num{ font-family:'IBM Plex Mono',monospace; font-size:13px; min-width:14px; text-align:center;}
+  .remove-link{ font-size:11px; color:var(--rose); text-decoration:underline; background:none; border:none; margin-left:auto; }
+  .line-total{ font-family:'IBM Plex Mono',monospace; font-size:13.5px; align-self:flex-start; }
+  .empty-cart{ padding:60px 0; text-align:center; color:var(--ink-soft); font-size:14px; }
+
+  .drawer-footer{ padding:22px 26px; border-top:1px solid var(--line); }
+  .subtotal-row{ display:flex; justify-content:space-between; font-size:15px; margin-bottom:16px; }
+  .subtotal-row .amt{ font-family:'IBM Plex Mono',monospace; }
+  .checkout-btn{
+    width:100%; padding:15px; border:none; border-radius:999px; background:var(--emerald);
+    color:var(--ivory); font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  }
+  .checkout-btn:disabled{ background:var(--line); color:var(--ink-soft); cursor:not-allowed; }
+
+  /* ---------- CHECKOUT MODAL ---------- */
+  .modal-wrap{
+    position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+    padding:24px; opacity:0; pointer-events:none; transition:opacity .25s;
+    background:rgba(27,26,23,0.5);
+  }
+  .modal-wrap.open{ opacity:1; pointer-events:auto; }
+  .modal{
+    background:var(--ivory); max-width:560px; width:100%; max-height:88vh; overflow-y:auto;
+    border-radius:4px; padding:38px 36px; position:relative;
+  }
+  .modal h3{ font-size:26px; margin:0 0 6px; }
+  .modal .modal-sub{ color:var(--ink-soft); font-size:13.5px; margin-bottom:24px; }
+  .modal .close-btn{ position:absolute; top:18px; right:20px; }
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-grid .full{ grid-column:1 / -1; }
+  label{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); display:block; margin-bottom:6px; }
+  input, textarea{
+    width:100%; border:1px solid var(--line); background:transparent; border-radius:2px;
+    padding:11px 12px; font-family:'Inter',sans-serif; font-size:14px; color:var(--ink);
+  }
+  input:focus, textarea:focus, select:focus{ outline:2px solid var(--brass); outline-offset:1px; }
+  .order-summary{
+    margin-top:22px; padding:16px 18px; background:var(--ivory-deep); border-radius:2px; font-size:13px;
+  }
+  .order-summary .os-row{ display:flex; justify-content:space-between; padding:4px 0; }
+  .order-summary .os-total{ font-weight:600; border-top:1px solid var(--line); margin-top:8px; padding-top:8px; }
+  .submit-btn{
+    width:100%; margin-top:20px; padding:15px; border:none; border-radius:999px;
+    background:var(--ink); color:var(--ivory); font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  }
+  .submit-btn:hover{ background:var(--emerald); }
+  .submit-btn:disabled{ background:var(--line); color:var(--ink-soft); }
+  .form-note{ font-size:11.5px; color:var(--ink-soft); margin-top:12px; line-height:1.5; }
+  .success-box{ text-align:center; padding:20px 0; }
+  .success-box .check{
+    width:56px; height:56px; border-radius:50%; border:1px solid var(--emerald); margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center; color:var(--emerald); font-size:26px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--emerald-deep); color:var(--ivory); margin-top:70px; }
+  .footer-inner{
+    max-width:1240px; margin:0 auto; padding:60px 32px 30px;
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;
+  }
+  footer h4{ font-size:13px; text-transform:uppercase; letter-spacing:0.08em; color:var(--brass-light); margin:0 0 16px; }
+  footer .logo-foot{ font-family:'Fraunces',serif; font-size:24px; margin-bottom:14px; }
+  footer p{ color:rgba(248,244,236,0.7); font-size:13.5px; line-height:1.7; max-width:280px; }
+  footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+  footer a{ text-decoration:none; color:rgba(248,244,236,0.8); font-size:13.5px; }
+  footer a:hover{ color:var(--brass-light); }
+  .footer-bottom{
+    border-top:1px solid rgba(248,244,236,0.15); padding:20px 32px; text-align:center;
+    font-size:12px; color:rgba(248,244,236,0.5); font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (max-width:860px){
+    nav.main-nav{ display:none; }
+    .hero-garments{ display:none; }
+    .cat-strip{ grid-template-columns:repeat(2,1fr); }
+    .form-grid{ grid-template-columns:1fr; }
+    .footer-inner{ grid-template-columns:1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">NOVA <span>Elegance</span></div>
+    <nav class="main-nav">
+      <a href="#women">Women</a>
+      <a href="#men">Men</a>
+      <a href="#kids">Kids</a>
+      <a href="#accessories">Accessories</a>
+    </nav>
+    <div class="header-actions">
+      <button id="cart-btn" onclick="openCart()">
+        <span>Bag</span><span id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">New collection · All categories</div>
+    <h1>Wardrobes <em>tailored</em><br>for every story.</h1>
+    <p class="lede">Nova Elegance brings considered clothing for women, men and children — plus the finishing accessories — cut for everyday wear and made to last.</p>
+    <div class="hero-ctas">
+      <a href="#women" class="btn btn-primary">Shop the collection</a>
+      <a href="#accessories" class="btn btn-ghost">View accessories</a>
+    </div>
+  </div>
+  <div class="hero-garments">
+    <svg viewBox="0 0 100 220" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 10 L50 2 L70 10 L64 30 L58 24 L58 210 L42 210 L42 24 L36 30 Z" stroke="#2E4034" stroke-width="1.4"/></svg>
+    <svg viewBox="0 0 100 220" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 C30 4 26 24 26 40 L18 140 C40 150 60 150 82 140 L74 40 C74 24 70 4 50 4 Z" stroke="#C4816B" stroke-width="1.4"/></svg>
+    <svg viewBox="0 0 100 220" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28 8 L72 8 L72 24 L58 24 L58 214 L42 214 L42 24 L28 24 Z" stroke="#AD8A52" stroke-width="1.4"/></svg>
+  </div>
+</section>
+
+<div class="cat-strip">
+  <a href="#women" class="cat-card">
+    <svg viewBox="0 0 60 60" fill="none"><path d="M18 6 C18 6 22 16 30 16 C38 16 42 6 42 6 L48 18 L42 24 L40 54 L20 54 L18 24 L12 18 Z" stroke="#221F1B" stroke-width="1.3"/></svg>
+    <div class="cat-name">Women</div>
+    <div class="cat-count">06 pieces</div>
+  </a>
+  <a href="#men" class="cat-card">
+    <svg viewBox="0 0 60 60" fill="none"><path d="M16 8 L30 14 L44 8 L52 18 L44 24 L44 54 L16 54 L16 24 L8 18 Z" stroke="#221F1B" stroke-width="1.3"/></svg>
+    <div class="cat-name">Men</div>
+    <div class="cat-count">06 pieces</div>
+  </a>
+  <a href="#kids" class="cat-card">
+    <svg viewBox="0 0 60 60" fill="none"><path d="M20 10 C20 10 24 18 30 18 C36 18 40 10 40 10 L46 20 L40 25 L38 50 L22 50 L20 25 L14 20 Z" stroke="#221F1B" stroke-width="1.3"/></svg>
+    <div class="cat-name">Kids</div>
+    <div class="cat-count">05 pieces</div>
+  </a>
+  <a href="#accessories" class="cat-card">
+    <svg viewBox="0 0 60 60" fill="none"><rect x="12" y="20" width="36" height="26" rx="3" stroke="#221F1B" stroke-width="1.3"/><path d="M20 20 C20 12 26 8 30 8 C34 8 40 12 40 20" stroke="#221F1B" stroke-width="1.3"/></svg>
+    <div class="cat-name">Accessories</div>
+    <div class="cat-count">06 pieces</div>
+  </a>
+</div>
+
+<!-- Product sections are injected by JS -->
+<main id="shop-root"></main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo-foot">Nova Elegance</div>
+      <p>Clothing for women, men and children, and the accessories that finish a look. Considered fabrics, honest pricing, made to be worn often.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#women">Women</a></li>
+        <li><a href="#men">Men</a></li>
+        <li><a href="#kids">Kids</a></li>
+        <li><a href="#accessories">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#" onclick="openCart();return false;">Your bag</a></li>
+        <li><a href="mailto:kaislamiri1920@gmail.com">Contact us</a></li>
+        <li><a href="#" onclick="return false;">Shipping & returns</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:kaislamiri1920@gmail.com">kaislamiri1920@gmail.com</a></li>
+        <li>Orders confirmed by email</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Nova Elegance — All orders are sent directly to our team for processing.</div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your bag</h3>
+    <button class="close-btn" onclick="closeCart()">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-footer">
+    <div class="subtotal-row"><span>Subtotal</span><span class="amt" id="subtotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkout-open-btn" onclick="openCheckout()" disabled>Checkout</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-wrap" id="modal-wrap">
+  <div class="modal" id="modal-content">
+    <!-- content injected by JS -->
+  </div>
+</div>
+
+<script>
+/* ---------------- PRODUCT DATA ---------------- */
+const ICONS = {
+  dress: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M35 8 C35 8 40 20 50 20 C60 20 65 8 65 8 L78 26 L68 34 L60 132 L40 132 L32 34 L22 26 Z" stroke="#524B43" stroke-width="2"/></svg>`,
+  blazer: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 6 L30 18 L20 30 L28 132 L44 108 L44 40 L50 30 L56 40 L56 108 L72 132 L80 30 L70 18 Z" stroke="#524B43" stroke-width="2"/></svg>`,
+  skirt: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M38 20 L62 20 L82 120 L18 120 Z" stroke="#524B43" stroke-width="2"/><path d="M38 20 L62 20" stroke="#524B43" stroke-width="2"/></svg>`,
+  sweater: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C42 10 36 16 36 22 L14 32 L22 52 L36 44 L36 128 L64 128 L64 44 L78 52 L86 32 L64 22 C64 16 58 10 50 10 Z" stroke="#524B43" stroke-width="2"/></svg>`,
+  trousers: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 10 L68 10 L70 130 L58 130 L52 46 L48 130 L36 130 Z" stroke="#524B43" stroke-width="2"/></svg>`,
+  coat: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 6 L28 20 L16 34 L24 130 L42 100 L42 30 L50 22 L58 30 L58 100 L76 130 L84 34 L72 20 Z M50 22 L50 130" stroke="#524B43" stroke-width="2"/></svg>`,
+  shirt: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L34 16 L20 30 L28 48 L38 40 L38 128 L62 128 L62 40 L72 48 L80 30 L66 16 Z" stroke="#524B43" stroke-width="2"/><path d="M50 8 L50 40" stroke="#524B43" stroke-width="2"/></svg>`,
+  polo: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 L36 18 L22 30 L30 46 L38 40 L38 126 L62 126 L62 40 L70 46 L78 30 L64 18 Z" stroke="#524B43" stroke-width="2"/><rect x="46" y="14" width="8" height="18" rx="2" stroke="#524B43" stroke-width="2"/></svg>`,
+  denim: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L28 20 L18 34 L26 50 L36 42 L36 128 L64 128 L64 42 L74 50 L82 34 L72 20 Z" stroke="#524B43" stroke-width="2"/><path d="M36 60 L64 60 M36 80 L64 80" stroke="#524B43" stroke-width="1"/></svg>`,
+  suit: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 6 L32 16 L22 30 L30 128 L46 104 L46 36 L50 28 L54 36 L54 104 L70 128 L78 30 L68 16 Z" stroke="#524B43" stroke-width="2"/></svg>`,
+  hoodie: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="14" stroke="#524B43" stroke-width="2"/><path d="M36 30 L20 40 L28 58 L38 50 L38 126 L62 126 L62 50 L72 58 L80 40 L64 30" stroke="#524B43" stroke-width="2"/></svg>`,
+  overalls: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 10 L30 40 L44 40 L44 24 L56 24 L56 40 L70 40 L70 10 M32 40 L34 128 L48 128 L50 70 L50 128 L66 128 L68 40" stroke="#524B43" stroke-width="2"/></svg>`,
+  tee: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 L34 18 L18 32 L26 50 L36 42 L36 118 L64 118 L64 42 L74 50 L82 32 L66 18 Z" stroke="#524B43" stroke-width="2"/></svg>`,
+  puffer: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L30 20 L20 36 L28 130 L46 100 L46 26 M54 26 L54 100 L72 130 L80 36 L70 20 Z" stroke="#524B43" stroke-width="2"/><path d="M36 40 L64 40 M36 60 L64 60 M36 80 L64 80" stroke="#524B43" stroke-width="1"/></svg>`,
+  belt: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="60" width="80" height="20" rx="3" stroke="#524B43" stroke-width="2"/><rect x="42" y="56" width="16" height="28" rx="2" stroke="#524B43" stroke-width="2"/></svg>`,
+  scarf: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 30 C20 30 50 10 80 30 L80 60 C50 40 20 60 20 60 Z" stroke="#524B43" stroke-width="2"/><path d="M20 60 L14 118 L28 118 L34 66" stroke="#524B43" stroke-width="2"/></svg>`,
+  tote: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="42" width="64" height="70" rx="2" stroke="#524B43" stroke-width="2"/><path d="M34 42 C34 26 42 16 50 16 C58 16 66 26 66 42" stroke="#524B43" stroke-width="2"/></svg>`,
+  sunglasses: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="60" r="18" stroke="#524B43" stroke-width="2"/><circle cx="68" cy="60" r="18" stroke="#524B43" stroke-width="2"/><path d="M50 58 L50 62 M14 56 L4 50 M86 56 L96 50" stroke="#524B43" stroke-width="2"/></svg>`,
+  beanie: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 70 C22 40 34 20 50 20 C66 20 78 40 78 70" stroke="#524B43" stroke-width="2"/><rect x="20" y="70" width="60" height="20" rx="4" stroke="#524B43" stroke-width="2"/></svg>`,
+  gloves: `<svg viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 50 L36 20 L44 20 L44 50 M46 46 L46 14 L54 14 L54 46 M56 46 L56 18 L64 18 L64 46 M66 50 L66 26 L74 26 L74 56 M30 50 L78 50 L78 100 C78 112 66 120 54 120 C42 120 30 112 30 100 Z" stroke="#524B43" stroke-width="2"/></svg>`
+};
+
+const PRODUCTS = [
+  // Women
+  {id:'W-014', cat:'women', name:'Silk Wrap Dress', sub:'Emerald, midweight silk', price:128, icon:'dress'},
+  {id:'W-021', cat:'women', name:'Tailored Blazer', sub:'Wool blend, single button', price:154, icon:'blazer'},
+  {id:'W-033', cat:'women', name:'Pleated Midi Skirt', sub:'Rose, satin finish', price:86, icon:'skirt'},
+  {id:'W-040', cat:'women', name:'Cashmere Sweater', sub:'Ivory, ribbed cuffs', price:139, icon:'sweater'},
+  {id:'W-052', cat:'women', name:'Wide-Leg Trousers', sub:'Ink, high rise', price:98, icon:'trousers'},
+  {id:'W-061', cat:'women', name:'Belted Trench Coat', sub:'Sand, water-resistant', price:212, icon:'coat'},
+  // Men
+  {id:'M-011', cat:'men', name:'Oxford Shirt', sub:'White, structured collar', price:74, icon:'shirt'},
+  {id:'M-018', cat:'men', name:'Wool Overcoat', sub:'Charcoal, notch lapel', price:238, icon:'coat'},
+  {id:'M-027', cat:'men', name:'Chino Trousers', sub:'Olive, tapered fit', price:82, icon:'trousers'},
+  {id:'M-034', cat:'men', name:'Merino Polo', sub:'Navy, fine gauge', price:69, icon:'polo'},
+  {id:'M-045', cat:'men', name:'Selvedge Denim Jacket', sub:'Indigo, raw finish', price:145, icon:'denim'},
+  {id:'M-058', cat:'men', name:'Two-Piece Suit', sub:'Slate, half-canvas', price:349, icon:'suit'},
+  // Kids
+  {id:'K-007', cat:'kids', name:'Cotton Hoodie', sub:'Mustard, brushed fleece', price:44, icon:'hoodie'},
+  {id:'K-013', cat:'kids', name:'Pinafore Dress', sub:'Berry, corduroy', price:52, icon:'dress'},
+  {id:'K-019', cat:'kids', name:'Corduroy Overalls', sub:'Sage, adjustable straps', price:58, icon:'overalls'},
+  {id:'K-024', cat:'kids', name:'Graphic Tee', sub:'Cream, hand-drawn print', price:28, icon:'tee'},
+  {id:'K-030', cat:'kids', name:'Puffer Jacket', sub:'Cobalt, packable hood', price:76, icon:'puffer'},
+  // Accessories
+  {id:'A-002', cat:'accessories', name:'Full-Grain Leather Belt', sub:'Cognac, brass buckle', price:54, icon:'belt'},
+  {id:'A-009', cat:'accessories', name:'Silk Twill Scarf', sub:'Emerald botanical print', price:48, icon:'scarf'},
+  {id:'A-015', cat:'accessories', name:'Structured Tote', sub:'Black leather, canvas lining', price:132, icon:'tote'},
+  {id:'A-022', cat:'accessories', name:'Aviator Sunglasses', sub:'Brass frame, green lens', price:64, icon:'sunglasses'},
+  {id:'A-028', cat:'accessories', name:'Merino Beanie', sub:'Camel, ribbed knit', price:32, icon:'beanie'},
+  {id:'A-031', cat:'accessories', name:'Leather Gloves', sub:'Black, cashmere lined', price:58, icon:'gloves'},
+];
+
+const SECTIONS = [
+  {id:'women', title:'Women', index:'01'},
+  {id:'men', title:'Men', index:'02'},
+  {id:'kids', title:'Kids', index:'03'},
+  {id:'accessories', title:'Accessories', index:'04'},
+];
+
+/* ---------------- RENDER PRODUCTS ---------------- */
+const root = document.getElementById('shop-root');
+SECTIONS.forEach(sec => {
+  const items = PRODUCTS.filter(p => p.cat === sec.id);
+  const section = document.createElement('section');
+  section.className = 'shop-section';
+  section.id = sec.id;
+  section.innerHTML = `
+    <div class="section-head">
+      <h2>${sec.title}</h2>
+      <span class="section-index mono">${sec.index} / ${SECTIONS.length}</span>
+    </div>
+    <div class="grid">
+      ${items.map(p => `
+        <div class="product-card">
+          <div class="plate">
+            ${ICONS[p.icon]}
+            <div class="hangtag">
+              <span class="code mono">${p.id}</span>
+              <span class="price mono">$${p.price.toFixed(2)}</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="sub">${p.sub}</p>
+            <div class="product-controls">
+              <select class="size-select" id="size-${p.id}">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+              <button class="add-btn" onclick="addToCart('${p.id}', this)">Add</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  root.appendChild(section);
+});
+
+/* ---------------- CART LOGIC ---------------- */
+let cart = []; // {id, size, qty}
+
+function addToCart(id, btn){
+  const size = document.getElementById('size-' + id).value;
+  const existing = cart.find(l => l.id === id && l.size === size);
+  if(existing){ existing.qty += 1; } else { cart.push({id, size, qty:1}); }
+  renderCart();
+  btn.textContent = 'Added';
+  btn.classList.add('added');
+  setTimeout(()=>{ btn.textContent = 'Add'; btn.classList.remove('added'); }, 900);
+}
+
+function changeQty(idx, delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty <= 0) cart.splice(idx,1);
+  renderCart();
+}
+
+function removeLine(idx){
+  cart.splice(idx,1);
+  renderCart();
+}
+
+function cartTotal(){
+  return cart.reduce((sum,l) => {
+    const p = PRODUCTS.find(pr => pr.id === l.id);
+    return sum + p.price * l.qty;
+  }, 0);
+}
+
+function renderCart(){
+  const count = cart.reduce((s,l)=>s+l.qty,0);
+  document.getElementById('cart-count').textContent = count;
+  const body = document.getElementById('drawer-body');
+  const checkoutBtn = document.getElementById('checkout-open-btn');
+  if(cart.length === 0){
+    body.innerHTML = `<div class="empty-cart">Your bag is empty.<br>Browse the collection to add something.</div>`;
+    checkoutBtn.disabled = true;
+  } else {
+    body.innerHTML = cart.map((l, idx) => {
+      const p = PRODUCTS.find(pr => pr.id === l.id);
+      return `
+        <div class="cart-line">
+          <div class="plate-mini">${ICONS[p.icon]}</div>
+          <div class="cart-line-info">
+            <div class="name">${p.name}</div>
+            <div class="meta">${p.id} · SIZE ${l.size}</div>
+            <div class="qty-row">
+              <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+              <span class="qty-num">${l.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+              <button class="remove-link" onclick="removeLine(${idx})">Remove</button>
+            </div>
+          </div>
+          <div class="line-total mono">$${(p.price*l.qty).toFixed(2)}</div>
+        </div>
+      `;
+    }).join('');
+    checkoutBtn.disabled = false;
+  }
+  document.getElementById('subtotal').textContent = '$' + cartTotal().toFixed(2);
+}
+
+function openCart(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('drawer').classList.remove('open');
+  if(!document.getElementById('modal-wrap').classList.contains('open')){
+    document.getElementById('overlay').classList.remove('open');
+  }
+}
+function closeAll(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('modal-wrap').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* ---------------- CHECKOUT ---------------- */
+function checkoutFormHTML(){
+  return `
+    <button class="close-btn" onclick="closeAll()">&times;</button>
+    <h3>Complete your order</h3>
+    <p class="modal-sub">Your details and order are sent straight to Nova Elegance for processing.</p>
+    <form id="order-form">
+      <div class="form-grid">
+        <div class="full">
+          <label for="fullname">Full name</label>
+          <input type="text" id="fullname" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div class="full">
+          <label for="address">Shipping address</label>
+          <input type="text" id="address" required>
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input type="text" id="city" required>
+        </div>
+        <div>
+          <label for="postal">Postal code</label>
+          <input type="text" id="postal" required>
+        </div>
+        <div class="full">
+          <label for="country">Country</label>
+          <input type="text" id="country" required>
+        </div>
+        <div class="full">
+          <label for="notes">Order notes (optional)</label>
+          <textarea id="notes" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="order-summary">
+        ${cart.map(l => {
+          const p = PRODUCTS.find(pr=>pr.id===l.id);
+          return `<div class="os-row"><span>${p.name} (${l.size}) × ${l.qty}</span><span class="mono">$${(p.price*l.qty).toFixed(2)}</span></div>`;
+        }).join('')}
+        <div class="os-row os-total"><span>Total</span><span class="mono">$${cartTotal().toFixed(2)}</span></div>
+      </div>
+      <button type="submit" class="submit-btn" id="submit-btn">Place order</button>
+      <p class="form-note">By placing this order you agree that your name, contact details and order summary will be emailed to our team at kaislamiri1920@gmail.com for fulfillment.</p>
+    </form>
+  `;
+}
+
+function openCheckout(){
+  if(cart.length === 0) return;
+  document.getElementById('modal-content').innerHTML = checkoutFormHTML();
+  document.getElementById('modal-wrap').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('order-form').addEventListener('submit', submitOrder);
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  const orderLines = cart.map(l => {
+    const p = PRODUCTS.find(pr=>pr.id===l.id);
+    return `${p.name} (${p.id}) — size ${l.size} — qty ${l.qty} — $${(p.price*l.qty).toFixed(2)}`;
+  }).join('\n');
+
+  const payload = {
+    _subject: 'New Nova Elegance order',
+    Name: document.getElementById('fullname').value,
+    Email: document.getElementById('email').value,
+    Phone: document.getElementById('phone').value,
+    Address: document.getElementById('address').value,
+    City: document.getElementById('city').value,
+    "Postal code": document.getElementById('postal').value,
+    Country: document.getElementById('country').value,
+    Notes: document.getElementById('notes').value || '—',
+    Order: orderLines,
+    Total: '$' + cartTotal().toFixed(2)
+  };
+
+  try{
+    const res = await fetch('https://formsubmit.co/ajax/kaislamiri1920@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error('Request failed');
+    showSuccess();
+    cart = [];
+    renderCart();
+  } catch(err){
+    btn.disabled = false;
+    btn.textContent = 'Place order';
+    alert('Something went wrong sending your order. Please try again, or email kaislamiri1920@gmail.com directly.');
+  }
+}
+
+function showSuccess(){
+  document.getElementById('modal-content').innerHTML = `
+    <button class="close-btn" onclick="closeAll()">&times;</button>
+    <div class="success-box">
+      <div class="check">✓</div>
+      <h3>Order sent</h3>
+      <p class="modal-sub">Thank you — your order has been emailed to our team. We'll be in touch shortly to confirm delivery details.</p>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="closeAll()">Continue browsing</button>
+    </div>
+  `;
+}
+
+renderCart();
+</script>
+</body>
+</html>
+ 
